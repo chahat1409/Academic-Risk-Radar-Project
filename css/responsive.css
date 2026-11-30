@@ -1,0 +1,427 @@
+/**
+ * ACADEMIC RISK RADAR - Responsive Stylesheet & Print Media Rules
+ * Breakpoints: 1200px, 992px, 768px, 480px, and @media print
+ */
+
+/* ==========================================================================
+   Laptops & Medium Desktops (Max 1200px)
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .stats-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .tech-stack-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .report-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   Tablets & Small Laptops (Max 992px)
+   ========================================================================== */
+@media (max-width: 992px) {
+
+    /* Mobile / Collapsible Sidebar */
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .app-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .main-wrapper {
+        margin-left: 0;
+    }
+
+    .sidebar-toggle-btn {
+        display: inline-flex;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(11, 19, 43, 0.6);
+        backdrop-filter: blur(2px);
+        z-index: 999;
+        display: none;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    /* Stack Dashboard Charts */
+    .dashboard-grid-row {
+        flex-direction: column;
+    }
+
+    .metric-strip-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .comparison-display-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-selectors-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .selector-box {
+        width: 100%;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Mobile Phones (Max 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .page-content {
+        padding: 16px;
+    }
+
+    .top-navbar {
+        padding: 0 16px;
+    }
+
+    .nav-date-widget {
+        display: none;
+        /* Hide date on small mobile to save space */
+    }
+
+    .btn-quick-action span {
+        display: none;
+        /* Icon-only on mobile */
+    }
+
+    .btn-quick-action {
+        padding: 8px 10px;
+    }
+
+    .user-details {
+        display: none;
+        /* Show only avatar */
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .header-action-group {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .stats-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-toolbar-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar-search {
+        max-width: 100%;
+    }
+
+    .toolbar-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .form-select {
+        flex: 1;
+    }
+
+    .risk-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-span-2 {
+        grid-column: span 1;
+    }
+
+    .recommendations-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-risk-badge-large {
+        text-align: center;
+    }
+
+    .tech-stack-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-sheet {
+        padding: 20px;
+    }
+
+    .report-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .report-meta {
+        text-align: left;
+    }
+
+    .report-signature-block {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .sig-box {
+        width: 100%;
+    }
+
+    .report-preview-frame {
+        padding: 8px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notifications-tray {
+        width: calc(100vw - 32px);
+        right: -60px;
+    }
+}
+
+/* ==========================================================================
+   Small Mobile Phones (Max 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .stat-card-value {
+        font-size: 1.8rem;
+    }
+
+    .report-nav-tabs {
+        flex-direction: column;
+    }
+
+    .risk-filter-pill {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .toast {
+        min-width: unset;
+        max-width: 100%;
+    }
+}
+
+/* ==========================================================================
+   Print Stylesheet (@media print)
+   Optimized for Window.print() execution
+   ========================================================================== */
+@media print {
+
+    /* Hide Non-Print Elements */
+    .app-sidebar,
+    .top-navbar,
+    .sidebar-overlay,
+    .toast-container,
+    .section-header,
+    .report-nav-tabs,
+    .alert-banner,
+    .btn,
+    .btn-icon,
+    .table-actions,
+    .table-toolbar-card,
+    .records-counter,
+    #btn-print-report,
+    #btn-export-csv,
+    .nav-notifications-wrapper {
+        display: none !important;
+    }
+
+    body:not(.printing-modal) .modal-backdrop {
+        display: none !important;
+    }
+
+    /* Reset Page Margins & Canvas */
+    body,
+    html {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+    }
+
+    .app-layout {
+        display: block !important;
+    }
+
+    .main-wrapper {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .page-content {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    /* Force Active View Container to print */
+    .view-section {
+        display: none !important;
+    }
+
+    body:not(.printing-modal) #view-reports {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    body.printing-modal #view-reports {
+        display: none !important;
+    }
+
+    .report-preview-frame {
+        background: none !important;
+        padding: 0 !important;
+    }
+
+    .report-document {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .report-sheet {
+        padding: 0 !important;
+    }
+
+    .report-header {
+        border-bottom: 2pt solid #000000 !important;
+    }
+
+    .report-table th,
+    .report-table td {
+        border: 1pt solid #475569 !important;
+        padding: 6pt 8pt !important;
+    }
+
+    .report-table th {
+        background-color: #F1F5F9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* If Profile Modal is active, let it print cleanly */
+    .modal-backdrop.active {
+        display: block !important;
+        position: static !important;
+        background: #FFFFFF !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+    }
+
+    .modal-backdrop.active .modal-dialog {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .modal-backdrop.active .modal-footer-actions,
+    .modal-backdrop.active .modal-close-btn {
+        display: none !important;
+    }
+
+    .profile-header-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Prevent awkward table page breaks */
+    table,
+    tr,
+    td,
+    th {
+        page-break-inside: avoid;
+    }
+
+    .report-section {
+        page-break-inside: avoid;
+    }
+}
+
+
+/* ==========================================================================
+   CSV Import Modal Responsive Overrides
+   ========================================================================== */
+@media (max-width: 992px) {
+    .csv-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .csv-summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .csv-mode-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .csv-results-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 480px) {
+    .csv-summary-cards {
+        grid-template-columns: 1fr;
+    }
+}

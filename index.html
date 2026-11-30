@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Risk Radar – Student Performance & Early Warning System</title>
+    
+    <!-- Meta tags for academic project showcase -->
+    <meta name="description" content="INT 219 Frontend Development Project: Academic Risk Radar - Rule-based student performance diagnosis and early warning system.">
+    <meta name="author" content="Chahat Kumari">
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 CDN Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Application Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Main Application Shell -->
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="logo-icon-wrap">
+                        <i class="fa-solid fa-satellite-dish radar-pulse"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Risk Radar</h1>
+                        <span class="brand-tag">Academic Early Warning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">CORE MODULES</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-view="dashboard" data-tooltip="Dashboard">
+                            <i class="fa-solid fa-chart-pie nav-icon"></i>
+                            <span class="nav-label">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#students" class="nav-link" data-view="students" data-tooltip="Student Management">
+                            <i class="fa-solid fa-user-graduate nav-icon"></i>
+                            <span class="nav-label">Student Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#risk-analysis" class="nav-link" data-view="risk-analysis" data-tooltip="Risk Analysis">
+                            <i class="fa-solid fa-triangle-exclamation nav-icon"></i>
+                            <span class="nav-label">Risk Analysis</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#performance" class="nav-link" data-view="performance" data-tooltip="Performance Analytics">
+                            <i class="fa-solid fa-chart-line nav-icon"></i>
+                            <span class="nav-label">Performance Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#attendance" class="nav-link" data-view="attendance" data-tooltip="Attendance Monitoring">
+                            <i class="fa-solid fa-calendar-check nav-icon"></i>
+                            <span class="nav-label">Attendance Monitoring</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#reports" class="nav-link" data-view="reports" data-tooltip="Reports & Exports">
+                            <i class="fa-solid fa-file-invoice nav-icon"></i>
+                            <span class="nav-label">Reports & Exports</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title">PROJECT SPECS</div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link" data-view="about" data-tooltip="About Project">
+                            <i class="fa-solid fa-circle-info nav-icon"></i>
+                            <span class="nav-label">About Project</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Sidebar Status Footer -->
+            <div class="sidebar-footer">
+                <div class="engine-badge" title="Rule-Based Risk Engine Active">
+                    <span class="status-dot"></span>
+                    <span class="engine-text">Risk Engine: <strong>Rule-Based Active</strong></span>
+                </div>
+                <button class="btn btn-outline-light btn-xs w-100 mt-2" id="btn-reset-demo" title="Reset dataset to default 14 student records" data-tooltip="Reset Demo Data">
+                    <i class="fa-solid fa-rotate-left"></i> <span class="btn-reset-label">Reset Demo Data</span>
+                </button>
+                <div class="version-tag">INT 219 Academic Project &bull; v1.0.0</div>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Overlay -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div class="top-nav-left">
+                    <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle navigation menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="global-search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="global-search-input" placeholder="Search student by name or registration number..." autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="top-nav-right">
+                    <!-- Date Widget -->
+                    <div class="nav-date-widget" title="System Local Date">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="current-date-display">Loading date...</span>
+                    </div>
+
+                    <!-- Quick Add Action Button -->
+                    <button class="btn btn-primary btn-sm btn-quick-action" id="btn-quick-add">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Student</span>
+                    </button>
+
+                    <!-- Notifications Dropdown -->
+                    <div class="nav-notifications-wrapper">
+                        <button class="icon-action-btn" id="notifications-btn" title="System Activity & Warnings" aria-label="Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge-counter" id="notifications-badge-count" style="display: none;">0</span>
+                        </button>
+                        
+                        <div class="notifications-tray" id="notifications-tray">
+                            <div class="tray-header">
+                                <h6>Notifications & Activity Log</h6>
+                                <button class="btn-text-link" id="clear-notifications-btn">Clear All</button>
+                            </div>
+                            <ul class="notifications-list" id="notifications-list">
+                                <!-- Populated dynamically by app.js -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div class="user-profile-widget">
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name">Faculty Advisor</span>
+                            <span class="user-role">Academic Coordinator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Views Content Container -->
+            <main class="page-content">
+
+                <!-- ========================================== -->
+                <!-- 1. DASHBOARD VIEW                          -->
+                <!-- ========================================== -->
+                <section class="view-section active" id="view-dashboard">
+                    <!-- High-Risk Alert Banner (Visible only if high-risk students exist) -->
+                    <div class="alert-banner alert-banner-danger" id="dashboard-high-risk-alert" style="display: none;">
+                        <div class="alert-banner-left">
+                            <i class="fa-solid fa-triangle-exclamation alert-banner-icon"></i>
+                            <div>
+                                <strong>Immediate Attention Required:</strong>
+                                <span> <span id="high-risk-alert-count">0</span> student(s) have been flagged as HIGH RISK (Academic Score &lt; 50%). Proactive intervention and mentorship are strongly advised.</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-danger" data-nav-target="risk-analysis">Review Flagged Students</button>
+                    </div>
+
+                    <!-- Welcome & Quick Action Bar -->
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Academic Risk Intelligence Dashboard</h2>
+                            <p class="section-subtitle">Real-time student diagnostic metrics, weighted score indicators, and cohort trajectories.</p>
+                        </div>
+                        <div class="header-action-group">
+                            <button class="btn btn-secondary btn-sm btn-import-csv-trigger" id="btn-import-csv-dashboard">
+                                <i class="fa-solid fa-file-import"></i> Import CSV
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="btn-export-students-csv">
+                                <i class="fa-solid fa-file-excel"></i> Export CSV
+                            </button>
+                            <button class="btn btn-primary btn-sm" data-nav-target="students">
+                                <i class="fa-solid fa-list-check"></i> Manage Records
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Four Summary Cards -->
+                    <div class="stats-cards-grid">
+                        <!-- Card 1: Total Students -->
+                        <div class="stat-card" data-nav-target="students">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">Total Enrolled Students</span>
+                                <div class="stat-icon-wrap icon-primary">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card-value" id="stat-total-students">0</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-badge badge-neutral"><i class="fa-solid fa-database"></i> Registry Synced</span>
+                                <span class="stat-footer-text">Across 5 Departments</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Low Risk Students -->
+                        <div class="stat-card" data-nav-target="risk-analysis">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">Low Risk Students (≥ 75%)</span>
+                                <div class="stat-icon-wrap icon-success">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card-value text-success" id="stat-low-risk">0</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-badge badge-success" id="stat-low-percent">0% of cohort</span>
+                                <span class="stat-footer-text">Safe Academic Standing</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Medium Risk Students -->
+                        <div class="stat-card" data-nav-target="risk-analysis">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">Medium Risk Students (50-74%)</span>
+                                <div class="stat-icon-wrap icon-warning">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card-value text-warning" id="stat-med-risk">0</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-badge badge-warning" id="stat-med-percent">0% of cohort</span>
+                                <span class="stat-footer-text">Requires Active Monitoring</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: High Risk Students -->
+                        <div class="stat-card" data-nav-target="risk-analysis">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">High Risk Students (&lt; 50%)</span>
+                                <div class="stat-icon-wrap icon-danger">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card-value text-danger" id="stat-high-risk">0</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-badge badge-danger" id="stat-high-percent">0% of cohort</span>
+                                <span class="stat-footer-text">Critical Early Warning</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Secondary Metric Strip: Averages -->
+                    <div class="metric-strip-card">
+                        <div class="metric-strip-item">
+                            <i class="fa-solid fa-calendar-check metric-strip-icon text-primary"></i>
+                            <div>
+                                <span class="metric-strip-label">Overall Cohort Attendance</span>
+                                <div class="metric-strip-val" id="stat-avg-attendance">0%</div>
+                                <span class="metric-strip-note">Statutory Baseline: 75%</span>
+                            </div>
+                        </div>
+                        <div class="metric-strip-item">
+                            <i class="fa-solid fa-book-open metric-strip-icon text-info"></i>
+                            <div>
+                                <span class="metric-strip-label">Average Internal Marks</span>
+                                <div class="metric-strip-val" id="stat-avg-internals">0 / 30</div>
+                                <span class="metric-strip-note">Continuous Assessment (30M)</span>
+                            </div>
+                        </div>
+                        <div class="metric-strip-item">
+                            <i class="fa-solid fa-award metric-strip-icon text-success"></i>
+                            <div>
+                                <span class="metric-strip-label">Average Academic Performance</span>
+                                <div class="metric-strip-val text-success" id="stat-avg-score">0%</div>
+                                <span class="metric-strip-note">Weighted Composite Index</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Charts Row 1 -->
+                    <div class="dashboard-grid-row">
+                        <!-- Chart 1: Doughnut Risk Distribution -->
+                        <div class="content-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Risk Category Breakdown</h3>
+                                    <span class="card-subtitle">Distribution of students across low, medium, and high risk bands</span>
+                                </div>
+                                <span class="badge badge-primary">Model: 35/35/20/10</span>
+                            </div>
+                            <div class="chart-container" style="height: 280px;">
+                                <canvas id="chart-risk-distribution"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Academic Performance Components -->
+                        <div class="content-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Evaluation Components Mean</h3>
+                                    <span class="card-subtitle">Average cohort achievement normalized across all weighted parameters</span>
+                                </div>
+                                <span class="badge badge-neutral">Cohort Mean</span>
+                            </div>
+                            <div class="chart-container" style="height: 280px;">
+                                <canvas id="chart-academic-performance"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Charts Row 2 & Activities -->
+                    <div class="dashboard-grid-row mt-4">
+                        <!-- Chart 3: Department Attendance & Performance Trend -->
+                        <div class="content-card flex-2">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Attendance & Score Trajectory by Department</h3>
+                                    <span class="card-subtitle">Comparative department-level attendance integrity and score achievement</span>
+                                </div>
+                                <button class="btn-text-link" data-nav-target="performance">View Analytics &rarr;</button>
+                            </div>
+                            <div class="chart-container" style="height: 290px;">
+                                <canvas id="chart-attendance-trend"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity Section -->
+                        <div class="content-card flex-1">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Recent Activity Feed</h3>
+                                    <span class="card-subtitle">Audit log of student registrations, warnings & updates</span>
+                                </div>
+                                <i class="fa-solid fa-clock-rotate-left text-muted"></i>
+                            </div>
+                            <div class="activities-feed-wrapper" id="dashboard-recent-activities">
+                                <!-- Populated dynamically by app.js -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 2. STUDENT MANAGEMENT MODULE               -->
+                <!-- ========================================== -->
+                <section class="view-section" id="view-students">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Student Record Management</h2>
+                            <p class="section-subtitle">Maintain student enrollment, internal assessments, coursework completion, and risk profiling.</p>
+                        </div>
+                        <div class="header-action-group">
+                            <button class="btn btn-secondary btn-import-csv-trigger" id="btn-import-csv-students">
+                                <i class="fa-solid fa-file-import"></i> Import CSV
+                            </button>
+                            <button class="btn btn-primary" id="btn-add-student">
+                                <i class="fa-solid fa-user-plus"></i> Add New Student
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter & Search Toolbar -->
+                    <div class="table-toolbar-card">
+                        <div class="toolbar-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="student-search-input" placeholder="Search by student name or registration number...">
+                        </div>
+
+                        <div class="toolbar-filters">
+                            <div class="filter-group">
+                                <label for="student-dept-filter"><i class="fa-solid fa-building-columns"></i> Dept:</label>
+                                <select id="student-dept-filter" class="form-select">
+                                    <option value="ALL">All Departments</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Electronics & Comm">Electronics & Comm</option>
+                                    <option value="Mechanical Engg">Mechanical Engg</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label for="student-risk-filter"><i class="fa-solid fa-shield-halved"></i> Risk:</label>
+                                <select id="student-risk-filter" class="form-select">
+                                    <option value="ALL">All Risk Levels</option>
+                                    <option value="LOW_RISK">Low Risk (≥ 75%)</option>
+                                    <option value="MEDIUM_RISK">Medium Risk (50-74%)</option>
+                                    <option value="HIGH_RISK">High Risk (&lt; 50%)</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label for="student-sort-filter"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort:</label>
+                                <select id="student-sort-filter" class="form-select">
+                                    <option value="NAME_ASC">Name (A &rarr; Z)</option>
+                                    <option value="NAME_DESC">Name (Z &rarr; A)</option>
+                                    <option value="SCORE_DESC">Risk Score (High &rarr; Low)</option>
+                                    <option value="SCORE_ASC">Risk Score (Low &rarr; High)</option>
+                                    <option value="ATTENDANCE_DESC">Attendance (Highest First)</option>
+                                    <option value="ATTENDANCE_ASC">Attendance (Lowest First)</option>
+                                    <option value="REG_ASC">Reg No (Ascending)</option>
+                                </select>
+                            </div>
+
+                            <span class="badge badge-primary records-counter" id="students-count-badge">0 Students</span>
+                        </div>
+                    </div>
+
+                    <!-- Students Data Table Card -->
+                    <div class="content-card table-card">
+                        <div class="table-responsive">
+                            <table class="table modern-table" id="students-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name & Reg No</th>
+                                        <th>Department</th>
+                                        <th>Semester</th>
+                                        <th>Attendance</th>
+                                        <th>Internals (30M)</th>
+                                        <th>Assignments</th>
+                                        <th>Quiz (10M)</th>
+                                        <th>Composite Score</th>
+                                        <th>Risk Category</th>
+                                        <th class="text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body">
+                                    <!-- Populated dynamically via students.js -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty State Container -->
+                        <div class="empty-state-card" id="students-empty-state" style="display: none;">
+                            <i class="fa-solid fa-user-slash empty-icon"></i>
+                            <h3>No Matching Student Records Found</h3>
+                            <p>Try modifying your search criteria or resetting filters.</p>
+                            <button class="btn btn-secondary btn-sm mt-2" onclick="document.getElementById('student-search-input').value=''; StudentsModule.searchQuery=''; StudentsModule.renderTable();">Clear Filters</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 3. RISK ANALYSIS MODULE                    -->
+                <!-- ========================================== -->
+                <section class="view-section" id="view-risk-analysis">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Academic Risk Classification Engine</h2>
+                            <p class="section-subtitle">Individual risk diagnostic cards with mathematical weighted contribution, deficiency flags, and dynamic improvement roadmaps.</p>
+                        </div>
+                    </div>
+
+                    <!-- Model Overview Alert Box -->
+                    <div class="formula-banner-card">
+                        <div class="formula-banner-text">
+                            <h4><i class="fa-solid fa-brain"></i> Mathematical Scoring Formula</h4>
+                            <p>Academic Score = <code>(Attendance% &times; 0.35) + (Internals% &times; 0.35) + (Assignments% &times; 0.20) + (Quiz% &times; 0.10)</code></p>
+                            <div class="formula-thresholds">
+                                <span class="badge badge-success"><i class="fa-solid fa-check"></i> Low Risk: &ge; 75.0%</span>
+                                <span class="badge badge-warning"><i class="fa-solid fa-triangle-exclamation"></i> Medium Risk: 50.0% &ndash; 74.9%</span>
+                                <span class="badge badge-danger"><i class="fa-solid fa-circle-exclamation"></i> High Risk: &lt; 50.0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Category Filter Pills -->
+                    <div class="risk-pills-bar">
+                        <button class="risk-filter-pill active" data-risk-filter="ALL">
+                            <i class="fa-solid fa-border-all"></i> All Students
+                        </button>
+                        <button class="risk-filter-pill pill-high" data-risk-filter="HIGH_RISK">
+                            <i class="fa-solid fa-circle-exclamation"></i> High Risk (&lt; 50%)
+                        </button>
+                        <button class="risk-filter-pill pill-medium" data-risk-filter="MEDIUM_RISK">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Medium Risk (50-74%)
+                        </button>
+                        <button class="risk-filter-pill pill-low" data-risk-filter="LOW_RISK">
+                            <i class="fa-solid fa-shield-halved"></i> Low Risk (&ge; 75%)
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Risk Cards Grid -->
+                    <div class="risk-cards-grid" id="risk-cards-grid">
+                        <!-- Populated dynamically via students.js -->
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 4. PERFORMANCE ANALYTICS MODULE            -->
+                <!-- ========================================== -->
+                <section class="view-section" id="view-performance">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Cohort Performance Analytics</h2>
+                            <p class="section-subtitle">Aggregated assessment statistics, departmental comparative matrices, and multi-student radar diagnostics.</p>
+                        </div>
+                    </div>
+
+                    <!-- Performance KPI Cards -->
+                    <div class="stats-cards-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">Cohort Average Internals</span>
+                                <div class="stat-icon-wrap icon-primary"><i class="fa-solid fa-book-open"></i></div>
+                            </div>
+                            <div class="stat-card-value" id="analytics-avg-internals">0 / 30</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-footer-text">Passing Standard: 15 / 30 (50%)</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">Cohort Average Quizzes</span>
+                                <div class="stat-icon-wrap icon-info"><i class="fa-solid fa-stopwatch"></i></div>
+                            </div>
+                            <div class="stat-card-value" id="analytics-avg-quiz">0 / 10</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-footer-text">Benchmark: 6.0 / 10 (60%)</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">Cohort Average Attendance</span>
+                                <div class="stat-icon-wrap icon-success"><i class="fa-solid fa-calendar-check"></i></div>
+                            </div>
+                            <div class="stat-card-value" id="analytics-avg-attendance">0%</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-footer-text">Statutory Requirement: 75%</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span class="stat-card-label">Assignment Completion Rate</span>
+                                <div class="stat-icon-wrap icon-purple"><i class="fa-solid fa-file-signature"></i></div>
+                            </div>
+                            <div class="stat-card-value" id="analytics-avg-assignments">0%</div>
+                            <div class="stat-card-footer">
+                                <span class="stat-footer-text">Expected Compliance: 70%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Department Comparative Bar Chart -->
+                    <div class="content-card mt-4">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Departmental Performance Comparison</h3>
+                                <span class="card-subtitle">Comparative assessment of Academic Score, Attendance, and Internal Marks across branches</span>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="height: 320px;">
+                            <canvas id="chart-dept-performance"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Student Side-by-Side Comparison Tool -->
+                    <div class="content-card mt-4">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Student Diagnostic Comparison Tool</h3>
+                                <span class="card-subtitle">Select two students to cross-evaluate their weighted academic parameters side-by-side</span>
+                            </div>
+                            <span class="badge badge-primary"><i class="fa-solid fa-code-compare"></i> Multi-Student Radar</span>
+                        </div>
+
+                        <div class="comparison-selectors-row">
+                            <div class="selector-box">
+                                <label for="compare-student-a">Student A:</label>
+                                <select id="compare-student-a" class="form-select">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="selector-vs">VS</div>
+                            <div class="selector-box">
+                                <label for="compare-student-b">Student B:</label>
+                                <select id="compare-student-b" class="form-select">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="comparison-display-grid mt-4">
+                            <!-- Cards side by side -->
+                            <div class="comparison-cards-col" id="comparison-results-container">
+                                <!-- Populated dynamically via students.js -->
+                            </div>
+
+                            <!-- Radar Comparison Chart -->
+                            <div class="comparison-chart-col">
+                                <div class="chart-container" style="height: 310px;">
+                                    <canvas id="chart-student-comparison"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 5. ATTENDANCE MONITORING MODULE            -->
+                <!-- ========================================== -->
+                <section class="view-section" id="view-attendance">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Attendance Monitoring & Defaulter Tracking</h2>
+                            <p class="section-subtitle">Real-time tracking of statutory attendance compliance (&ge; 75%) and examination eligibility audits.</p>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Distribution & KPI Grid -->
+                    <div class="dashboard-grid-row">
+                        <!-- Chart Card -->
+                        <div class="content-card flex-1">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Attendance Tier Distribution</h3>
+                                    <span class="card-subtitle">Cohort split across statutory compliance brackets</span>
+                                </div>
+                            </div>
+                            <div class="chart-container" style="height: 270px;">
+                                <canvas id="chart-attendance-distribution"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Statutory Guidelines & Notice Generator Card -->
+                        <div class="content-card flex-1">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Statutory University Attendance Regulations</h3>
+                                    <span class="card-subtitle">Examination bylaw compliance policies</span>
+                                </div>
+                                <i class="fa-solid fa-scale-balanced text-primary"></i>
+                            </div>
+                            <div class="attendance-guidelines-box">
+                                <div class="guide-item guide-safe">
+                                    <i class="fa-solid fa-circle-check text-success"></i>
+                                    <div>
+                                        <strong>&ge; 75% Attendance (Eligible):</strong>
+                                        <p>Student is fully eligible to obtain university admit card and sit for final end-term examinations.</p>
+                                    </div>
+                                </div>
+                                <div class="guide-item guide-warning">
+                                    <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+                                    <div>
+                                        <strong>65% to 74.9% Attendance (Warning / Condonation):</strong>
+                                        <p>Permitted only upon medical verification and approval of condonation petition by the Academic Dean.</p>
+                                    </div>
+                                </div>
+                                <div class="guide-item guide-danger">
+                                    <i class="fa-solid fa-ban text-danger"></i>
+                                    <div>
+                                        <strong>&lt; 65% Attendance (Debarred / Critical):</strong>
+                                        <p>Strictly debarred from end-term examinations. Mandatory summer course repetition required.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Defaulters Monitoring Table -->
+                    <div class="content-card mt-4">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Attendance Audit & Defaulter Registry</h3>
+                                <span class="card-subtitle">Detailed breakdown of students below or close to the 75% threshold</span>
+                            </div>
+                            <div class="table-inline-filters">
+                                <input type="text" id="attendance-search-input" placeholder="Filter by name / reg no..." class="form-input-sm">
+                                <select id="attendance-status-filter" class="form-select-sm">
+                                    <option value="ALL">Show All Students</option>
+                                    <option value="DEFAULTERS" selected>Defaulters Only (&lt; 75%)</option>
+                                    <option value="CRITICAL">Critical (&lt; 65%)</option>
+                                    <option value="WARNING">Warning (65-74%)</option>
+                                    <option value="SATISFACTORY">Satisfactory (&ge; 75%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Department</th>
+                                        <th>Semester</th>
+                                        <th>Attendance Status</th>
+                                        <th>Exam Eligibility</th>
+                                        <th>Lectures Needed for 75%</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendance-defaulters-body">
+                                    <!-- Populated dynamically via students.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 6. REPORTS & EXPORTS MODULE                -->
+                <!-- ========================================== -->
+                <section class="view-section" id="view-reports">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Academic Audit Reports & Data Export</h2>
+                            <p class="section-subtitle">Generate institutional summary documents, intervention rosters, and export official CSV records.</p>
+                        </div>
+                        <div class="header-action-group">
+                            <button class="btn btn-secondary btn-import-csv-trigger" id="btn-import-csv-reports">
+                                <i class="fa-solid fa-file-import"></i> Import CSV
+                            </button>
+                            <button class="btn btn-secondary" id="btn-export-csv">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                            <button class="btn btn-primary" id="btn-print-report">
+                                <i class="fa-solid fa-print"></i> Print Document
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Generator Toolbar -->
+                    <div class="report-nav-tabs">
+                        <button class="report-tab-btn active" data-report-type="SUMMARY">
+                            <i class="fa-solid fa-chart-pie"></i> Comprehensive Academic Summary
+                        </button>
+                        <button class="report-tab-btn" data-report-type="HIGH_RISK">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Critical High-Risk Intervention
+                        </button>
+                        <button class="report-tab-btn" data-report-type="ATTENDANCE">
+                            <i class="fa-solid fa-calendar-xmark"></i> Attendance Defaulters List
+                        </button>
+                        <button class="report-tab-btn" data-report-type="PERFORMANCE">
+                            <i class="fa-solid fa-ranking-star"></i> Continuous Assessment Breakdown
+                        </button>
+                    </div>
+
+                    <!-- Report Paper Document Preview Wrapper -->
+                    <div class="report-preview-frame">
+                        <div class="report-document" id="report-document-body">
+                            <!-- Populated dynamically via reports.js -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- 7. ABOUT PROJECT MODULE                    -->
+                <!-- ========================================== -->
+                <section class="view-section" id="view-about">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">About Academic Risk Radar</h2>
+                            <p class="section-subtitle">INT 219 Frontend Development Academic Project Documentation & Technical Architecture.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mandatory Educational Disclaimer Alert -->
+                    <div class="alert-box alert-warning">
+                        <i class="fa-solid fa-circle-exclamation text-warning" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <h5 class="mb-1" style="font-weight: 700;">IMPORTANT ACADEMIC DISCLAIMER</h5>
+                            <p class="mb-0">
+                                This web application is a <strong>rule-based academic risk prediction and early warning demonstration model</strong> developed strictly for educational evaluation in the INT 219 Frontend Development course. It is <strong>not a clinically or statistically validated institutional prediction system</strong>. Risk categories and recommendations are derived using a deterministic weighted percentage algorithm designed to showcase client-side DOM manipulation, state persistence, data visualization, and frontend design patterns.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Technical Overview Cards Grid -->
+                    <div class="about-grid mt-4">
+                        <!-- Project Scope Card -->
+                        <div class="content-card">
+                            <h3 class="card-title mb-2"><i class="fa-solid fa-bullseye text-primary"></i> Project Objectives</h3>
+                            <p class="text-muted">
+                                Academic Risk Radar is designed to identify students at risk of academic failure or examination debarment before end-term examinations occur. By tracking continuous assessment data, faculty mentors can initiate proactive counseling early in the semester.
+                            </p>
+                            <ul class="about-feature-list">
+                                <li><i class="fa-solid fa-check text-success"></i> Early detection of academic distress and attendance shortfalls.</li>
+                                <li><i class="fa-solid fa-check text-success"></i> Weighted multi-parameter performance score calculation.</li>
+                                <li><i class="fa-solid fa-check text-success"></i> Dynamic, actionable improvement recommendations.</li>
+                                <li><i class="fa-solid fa-check text-success"></i> Seamless LocalStorage state persistence without backend dependency.</li>
+                                <li><i class="fa-solid fa-check text-success"></i> Interactive data visualization via Chart.js CDN.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Scoring Engine Rationale Card -->
+                        <div class="content-card">
+                            <h3 class="card-title mb-2"><i class="fa-solid fa-calculator text-primary"></i> Mathematical Weighting Model</h3>
+                            <p class="text-muted">
+                                Continuous evaluation parameters are normalized to a 100-point scale and weighted according to academic impact:
+                            </p>
+                            <table class="table table-bordered table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Parameter</th>
+                                        <th>Raw Scale</th>
+                                        <th>Assigned Weight</th>
+                                        <th>Normalized Formula</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Attendance</strong></td>
+                                        <td>0 &ndash; 100%</td>
+                                        <td><strong>35% (0.35)</strong></td>
+                                        <td><code>Attendance &times; 0.35</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Internal Marks</strong></td>
+                                        <td>0 &ndash; 30</td>
+                                        <td><strong>35% (0.35)</strong></td>
+                                        <td><code>(Marks / 30 &times; 100) &times; 0.35</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Assignments</strong></td>
+                                        <td>0 &ndash; 100%</td>
+                                        <td><strong>20% (0.20)</strong></td>
+                                        <td><code>Assignments &times; 0.20</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Quizzes</strong></td>
+                                        <td>0 &ndash; 10</td>
+                                        <td><strong>10% (0.10)</strong></td>
+                                        <td><code>(Marks / 10 &times; 100) &times; 0.10</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="small text-muted mt-2">
+                                <strong>Classification:</strong> Low Risk (&ge; 75%) &bull; Medium Risk (50 &ndash; 74.9%) &bull; High Risk (&lt; 50%)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Technology Stack & Architecture Card -->
+                    <div class="content-card mt-4">
+                        <h3 class="card-title mb-3"><i class="fa-solid fa-layer-group text-primary"></i> Technologies & Standards Compliance</h3>
+                        <div class="tech-stack-grid">
+                            <div class="tech-card">
+                                <i class="fa-brands fa-html5 tech-icon text-orange"></i>
+                                <h4>HTML5</h4>
+                                <p>Semantic structure: <code>&lt;header&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;table&gt;</code>, and accessible ARIA attributes.</p>
+                            </div>
+                            <div class="tech-card">
+                                <i class="fa-brands fa-css3-alt tech-icon text-blue"></i>
+                                <h4>CSS3</h4>
+                                <p>Modern CSS Grid, Flexbox layouts, CSS Custom Properties (variables), smooth animations, and comprehensive responsive media queries.</p>
+                            </div>
+                            <div class="tech-card">
+                                <i class="fa-brands fa-js tech-icon text-yellow"></i>
+                                <h4>Vanilla JavaScript</h4>
+                                <p>ES6+ modular architecture, arrow functions, DOM manipulation, array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code>), and client-side form validation.</p>
+                            </div>
+                            <div class="tech-card">
+                                <i class="fa-solid fa-chart-simple tech-icon text-pink"></i>
+                                <h4>Chart.js CDN</h4>
+                                <p>Interactive doughnut, bar, line, and radar visualizations with responsive canvases and dynamic dataset updates.</p>
+                            </div>
+                            <div class="tech-card">
+                                <i class="fa-solid fa-database tech-icon text-green"></i>
+                                <h4>Browser LocalStorage</h4>
+                                <p>Zero-server state persistence for student records, audit logs, and demo dataset restoration.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academic Metadata & Student Details -->
+                    <div class="content-card mt-4">
+                        <h3 class="card-title mb-3"><i class="fa-solid fa-graduation-cap text-primary"></i> Academic Submission Details</h3>
+                        <div class="academic-details-grid">
+                            <div><strong>Course Code:</strong> INT 219 &ndash; Frontend Development</div>
+                            <div><strong>Project Title:</strong> Academic Risk Radar &ndash; Student Performance & Early Warning System</div>
+                            <div><strong>Student Developer:</strong> Chahat Kumari (Roll No. 8)</div>
+                            <div><strong>Registration Number:</strong> 12405808</div>
+                            <div><strong>Department:</strong> School of Computer Science & Engineering</div>
+                            <div><strong>Evaluator:</strong> Course Faculty & Viva Examination Panel</div>
+                            <div><strong>Runtime Environment:</strong> Visual Studio Code with Live Server Extension</div>
+                            <div><strong>Submission Year:</strong> 2026 Academic Session</div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: ADD / EDIT STUDENT MODAL          -->
+    <!-- ========================================== -->
+    <div class="modal-backdrop" id="student-modal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="student-modal-title">
+                        <i class="fa-solid fa-user-plus"></i> Add New Student
+                    </h3>
+                    <button class="modal-close-btn" data-close-modal="student-modal">&times;</button>
+                </div>
+                
+                <form id="student-modal-form" novalidate>
+                    <div class="modal-body">
+                        <!-- Live Calculation Preview Badge in Form -->
+                        <div class="form-score-preview-box">
+                            <div>
+                                <span class="preview-label">Estimated Academic Score:</span>
+                                <span class="preview-score-val" id="form-score-preview">0%</span>
+                            </div>
+                            <div>
+                                <span class="badge badge-low-risk" id="form-risk-preview">Low Risk</span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <!-- Student Name -->
+                            <div class="form-group col-span-2">
+                                <label for="student-name">Student Full Name <span class="text-danger">*</span></label>
+                                <input type="text" id="student-name" class="form-control" placeholder="e.g. Aarav Sharma" required>
+                                <div class="form-feedback" id="student-name-error"></div>
+                            </div>
+
+                            <!-- Registration Number -->
+                            <div class="form-group">
+                                <label for="student-reg-no">Registration Number <span class="text-danger">*</span></label>
+                                <input type="text" id="student-reg-no" class="form-control" placeholder="e.g. REG2024CS101" required>
+                                <div class="form-feedback" id="student-reg-no-error"></div>
+                            </div>
+
+                            <!-- Department -->
+                            <div class="form-group">
+                                <label for="student-dept">Department <span class="text-danger">*</span></label>
+                                <select id="student-dept" class="form-control" required>
+                                    <option value="">-- Select Department --</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Information Technology">Information Technology</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Electronics & Comm">Electronics & Comm</option>
+                                    <option value="Mechanical Engg">Mechanical Engg</option>
+                                </select>
+                                <div class="form-feedback" id="student-dept-error"></div>
+                            </div>
+
+                            <!-- Semester -->
+                            <div class="form-group">
+                                <label for="student-semester">Semester (1 to 8) <span class="text-danger">*</span></label>
+                                <input type="number" id="student-semester" class="form-control" min="1" max="8" value="4" required>
+                                <div class="form-feedback" id="student-semester-error"></div>
+                            </div>
+
+                            <!-- Attendance Percentage -->
+                            <div class="form-group">
+                                <label for="student-attendance">Attendance Percentage (0 - 100%) <span class="text-danger">*</span></label>
+                                <input type="number" id="student-attendance" class="form-control" min="0" max="100" step="0.5" placeholder="e.g. 85" required>
+                                <small class="form-hint">Statutory threshold: 75% (Weight: 35%)</small>
+                                <div class="form-feedback" id="student-attendance-error"></div>
+                            </div>
+
+                            <!-- Internal Marks -->
+                            <div class="form-group">
+                                <label for="student-internals">Internal Marks (out of 30) <span class="text-danger">*</span></label>
+                                <input type="number" id="student-internals" class="form-control" min="0" max="30" step="0.5" placeholder="e.g. 24" required>
+                                <small class="form-hint">Continuous Test (Weight: 35%)</small>
+                                <div class="form-feedback" id="student-internals-error"></div>
+                            </div>
+
+                            <!-- Assignment Completion -->
+                            <div class="form-group">
+                                <label for="student-assignments">Assignment Completion (%) <span class="text-danger">*</span></label>
+                                <input type="number" id="student-assignments" class="form-control" min="0" max="100" step="1" placeholder="e.g. 90" required>
+                                <small class="form-hint">Coursework (Weight: 20%)</small>
+                                <div class="form-feedback" id="student-assignments-error"></div>
+                            </div>
+
+                            <!-- Quiz Marks -->
+                            <div class="form-group col-span-2">
+                                <label for="student-quiz">Quiz Marks (out of 10) <span class="text-danger">*</span></label>
+                                <input type="number" id="student-quiz" class="form-control" min="0" max="10" step="0.5" placeholder="e.g. 8" required>
+                                <small class="form-hint">Weekly Quizzes (Weight: 10%)</small>
+                                <div class="form-feedback" id="student-quiz-error"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-close-modal="student-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btn-save-student">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Student Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: DETAILED STUDENT PROFILE MODAL    -->
+    <!-- ========================================== -->
+    <div class="modal-backdrop" id="profile-modal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" id="profile-modal-content">
+                <!-- Content injected dynamically via students.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: CONFIRMATION ACTION MODAL         -->
+    <!-- ========================================== -->
+    <div class="modal-backdrop" id="confirm-modal">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="confirm-modal-title">Confirm Action</h4>
+                    <button class="modal-close-btn" data-close-modal="confirm-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="confirm-modal-message">
+                    Are you sure you want to proceed with this action?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="confirm-modal-cancel-btn">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-modal-confirm-btn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 4: CSV IMPORT & ANALYSIS MODAL       -->
+    <!-- ========================================== -->
+    <div class="modal-backdrop" id="csv-import-modal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">
+                        <i class="fa-solid fa-file-import text-primary"></i> Import CSV &amp; Student Performance Analysis
+                    </h3>
+                    <button class="modal-close-btn" data-close-modal="csv-import-modal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- STEP 1: UPLOAD & VALIDATE -->
+                    <div id="csv-upload-step">
+                        <div class="csv-template-bar">
+                            <div>
+                                <strong>Required CSV Columns:</strong>
+                                <span class="text-muted small">
+                                    Student Name, Registration Number, Department, Semester, Attendance (%), Internal Marks (out of 30), Assignment Completion (%), Quiz Marks (out of 10)
+                                </span>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-download-csv-template">
+                                <i class="fa-solid fa-download"></i> Download Sample CSV Template
+                            </button>
+                        </div>
+
+                        <!-- Drag & Drop Zone -->
+                        <div class="csv-dropzone" id="csv-dropzone">
+                            <input type="file" id="csv-file-input" accept=".csv" hidden>
+                            <div class="dropzone-content">
+                                <div class="dropzone-icon">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
+                                <h4>Drag &amp; Drop your CSV file here</h4>
+                                <p class="text-muted">or click below to browse from your computer (.csv files only)</p>
+                                <button type="button" class="btn btn-primary btn-sm mt-2" id="btn-browse-csv">
+                                    <i class="fa-solid fa-folder-open"></i> Select CSV File
+                                </button>
+                                <div class="selected-file-pill" id="csv-selected-file" style="display: none;">
+                                    <i class="fa-solid fa-file-csv"></i>
+                                    <span id="csv-filename-display">No file selected</span>
+                                    <button type="button" class="btn-clear-file" id="btn-clear-csv-file" title="Remove file">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Import Mode Selector -->
+                        <div class="csv-mode-selector" id="csv-mode-selector">
+                            <label class="mode-option">
+                                <input type="radio" name="csv-import-mode" value="merge" checked>
+                                <div>
+                                    <strong>Merge &amp; Update Existing Records</strong>
+                                    <span class="text-muted small">Adds new students and updates existing students with matching Registration Numbers.</span>
+                                </div>
+                            </label>
+                            <label class="mode-option">
+                                <input type="radio" name="csv-import-mode" value="replace">
+                                <div>
+                                    <strong>Replace Entire Dataset</strong>
+                                    <span class="text-muted small">Replaces all current student records with the uploaded CSV dataset.</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Validation Error Box -->
+                        <div class="csv-error-box" id="csv-error-box" style="display: none;">
+                            <div class="csv-error-header">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                <strong>CSV Validation Failed</strong>
+                            </div>
+                            <ul class="csv-error-list" id="csv-error-list"></ul>
+                        </div>
+
+                        <!-- Confirmation Preview Box -->
+                        <div class="csv-confirm-box" id="csv-confirm-box" style="display: none;">
+                            <div class="csv-confirm-info">
+                                <i class="fa-solid fa-circle-check text-success"></i>
+                                <div>
+                                    <strong id="csv-confirm-title">Ready to Import</strong>
+                                    <p id="csv-confirm-summary" class="mb-0 small text-muted"></p>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="btn-confirm-csv-import">
+                                <i class="fa-solid fa-bolt"></i> Analyze &amp; Import Records
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: IMPORT RESULTS & ANALYSIS DASHBOARD -->
+                    <div id="csv-results-step" style="display: none;">
+                        <!-- Immediate Attention Alert -->
+                        <div class="alert-banner alert-banner-danger mb-3" id="csv-high-risk-alert" style="display: none;">
+                            <div class="alert-banner-left">
+                                <i class="fa-solid fa-triangle-exclamation alert-banner-icon"></i>
+                                <div>
+                                    <strong>Immediate Academic Attention Required:</strong>
+                                    <span id="csv-high-risk-message"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Summary Cards -->
+                        <div class="csv-summary-cards">
+                            <div class="csv-stat-card">
+                                <span class="csv-stat-label">Total Imported</span>
+                                <span class="csv-stat-value text-primary" id="csv-stat-total">0</span>
+                            </div>
+                            <div class="csv-stat-card card-low">
+                                <span class="csv-stat-label">Low Risk (&ge; 75%)</span>
+                                <span class="csv-stat-value text-success" id="csv-stat-low">0</span>
+                            </div>
+                            <div class="csv-stat-card card-med">
+                                <span class="csv-stat-label">Medium Risk (50-74%)</span>
+                                <span class="csv-stat-value text-warning" id="csv-stat-med">0</span>
+                            </div>
+                            <div class="csv-stat-card card-high">
+                                <span class="csv-stat-label">High Risk (&lt; 50%)</span>
+                                <span class="csv-stat-value text-danger" id="csv-stat-high">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart & Controls Row -->
+                        <div class="csv-results-grid mt-3">
+                            <div class="content-card csv-chart-card">
+                                <h4 class="card-title mb-2">Imported Risk Distribution</h4>
+                                <div class="chart-container" style="height: 220px;">
+                                    <canvas id="chart-import-risk-distribution"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="content-card csv-table-card">
+                                <div class="csv-results-toolbar">
+                                    <div class="toolbar-search">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <input type="text" id="csv-result-search" placeholder="Search imported students...">
+                                    </div>
+                                    <select id="csv-result-risk-filter" class="form-select">
+                                        <option value="ALL">All Risk Levels</option>
+                                        <option value="LOW_RISK">Low Risk</option>
+                                        <option value="MEDIUM_RISK">Medium Risk</option>
+                                        <option value="HIGH_RISK">High Risk</option>
+                                    </select>
+                                </div>
+
+                                <div class="table-responsive" style="max-height: 260px; overflow-y: auto;">
+                                    <table class="table modern-table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Student</th>
+                                                <th>Dept / Sem</th>
+                                                <th>Score</th>
+                                                <th>Risk Category</th>
+                                                <th>Primary Recommendation</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="csv-results-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div id="csv-footer-upload-actions">
+                        <button type="button" class="btn btn-secondary" data-close-modal="csv-import-modal">Cancel</button>
+                    </div>
+                    <div id="csv-footer-result-actions" style="display: none; gap: 10px; align-items: center;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-import-another-csv">
+                            <i class="fa-solid fa-upload"></i> Import Another File
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-export-imported-csv">
+                            <i class="fa-solid fa-file-csv"></i> Export CSV
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-view-imported-students">
+                            <i class="fa-solid fa-user-graduate"></i> View in Student Management
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="csv-import-modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Chart.js 4.4.x via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Application JavaScript Modules -->
+    <script src="js/storage.js"></script>
+    <script src="js/riskEngine.js"></script>
+    <script src="js/students.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/csvImport.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
